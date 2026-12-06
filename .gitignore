@@ -109,3 +109,5 @@ temp/
 *.pth
 *.safetensors
 *.lnk
+
+/assets/docs/Yuxuan_Hou_CV.pdf
