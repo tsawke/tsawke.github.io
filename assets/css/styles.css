@@ -1117,28 +1117,6 @@ html[data-theme="dark"] .project-image {
   text-align: right;
 }
 
-.section-dark {
-  background: #0a2423;
-  color: #dcebe8;
-}
-
-html[data-theme="dark"] .section-dark {
-  background: #06100e;
-}
-
-.light-heading h2 {
-  color: #f3fbf8;
-}
-
-.light-heading > p {
-  color: #a7bdb8;
-}
-
-.section-dark .section-index,
-.section-dark .panel-label {
-  color: #72d2c8;
-}
-
 .experience-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1147,9 +1125,9 @@ html[data-theme="dark"] .section-dark {
 
 .experience-panel {
   padding: 32px;
-  border: 1px solid rgba(220,235,232,.15);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: rgba(255,255,255,.045);
+  background: var(--bg-elevated);
 }
 
 .leadership-panel {
@@ -1158,13 +1136,12 @@ html[data-theme="dark"] .section-dark {
 
 .experience-panel .panel-title {
   margin-top: 18px;
-  color: #f5fbf9;
   font-size: 26px;
 }
 
 .experience-panel > p:not(.panel-label, .panel-copy) {
   margin-top: 10px;
-  color: #b6c9c5;
+  color: var(--muted);
   font-size: 13px;
 }
 
@@ -1178,16 +1155,21 @@ html[data-theme="dark"] .section-dark {
 .panel-split span {
   padding: 6px 9px;
   border-radius: 8px;
-  background: rgba(114,210,200,.12);
-  color: #9fe1da;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 12px;
   font-weight: 800;
 }
 
 .panel-copy {
   margin-top: 20px;
-  color: #bdd0cb;
+  color: var(--muted);
   font-size: 14px;
+}
+
+.panel-copy strong,
+.leadership-panel li strong {
+  color: var(--ink-strong);
 }
 
 .skills-groups {
@@ -1201,7 +1183,7 @@ html[data-theme="dark"] .section-dark {
   grid-template-columns: minmax(125px, 30%) 1fr;
   gap: 16px;
   padding-bottom: 13px;
-  border-bottom: 1px solid rgba(220,235,232,.11);
+  border-bottom: 1px solid var(--line);
 }
 
 .skills-groups div:last-child {
@@ -1210,7 +1192,7 @@ html[data-theme="dark"] .section-dark {
 }
 
 .skills-groups span {
-  color: #72d2c8;
+  color: var(--accent);
   font-size: 12px;
   font-weight: 850;
   letter-spacing: 0.07em;
@@ -1218,7 +1200,7 @@ html[data-theme="dark"] .section-dark {
 }
 
 .skills-groups p {
-  color: #c3d5d1;
+  color: var(--ink);
   font-size: 14px;
 }
 
@@ -1232,24 +1214,56 @@ html[data-theme="dark"] .section-dark {
 
 .leadership-panel li {
   padding: 16px;
-  border: 1px solid rgba(220,235,232,.12);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255,255,255,.035);
+  background: var(--bg);
 }
 
 .leadership-panel li strong {
   display: block;
-  color: #f1faf7;
   font-size: 14px;
 }
 
 .leadership-panel li span {
   display: block;
   margin-top: 5px;
-  color: #bdd0cb;
+  color: var(--muted);
   font-size: 14px;
   line-height: 1.45;
 }
+
+html[data-theme="dark"] #experience {
+  background: #06100e;
+  color: #dcebe8;
+}
+
+html[data-theme="dark"] #experience h2 { color: #f3fbf8; }
+html[data-theme="dark"] .panel-label,
+html[data-theme="dark"] .skills-groups span { color: #72d2c8; }
+
+html[data-theme="dark"] .experience-panel {
+  border-color: rgba(220,235,232,.15);
+  background: rgba(255,255,255,.045);
+}
+
+html[data-theme="dark"] .experience-panel .panel-title { color: #f5fbf9; }
+html[data-theme="dark"] .experience-panel > p:not(.panel-copy) { color: #b6c9c5; }
+html[data-theme="dark"] .panel-split span {
+  background: rgba(114,210,200,.12);
+  color: #9fe1da;
+}
+
+html[data-theme="dark"] .skills-groups div { border-bottom-color: rgba(220,235,232,.11); }
+html[data-theme="dark"] .skills-groups p { color: #c3d5d1; }
+html[data-theme="dark"] .leadership-panel li {
+  border-color: rgba(220,235,232,.12);
+  background: rgba(255,255,255,.035);
+}
+
+html[data-theme="dark"] .panel-copy strong,
+html[data-theme="dark"] .leadership-panel li strong { color: #f1faf7; }
+html[data-theme="dark"] .panel-copy,
+html[data-theme="dark"] .leadership-panel li span { color: #bdd0cb; }
 
 .contact-section {
   padding: 96px 0;
@@ -1868,7 +1882,6 @@ html { scrollbar-color: var(--accent) var(--bg-soft); }
 .current-studies .text-link { display: inline-flex; margin-top: 14px; }
 .lads-feature + .current-studies { margin-top: 36px; }
 .research-row + .oto-feature { margin-top: 34px; }
-.panel-copy strong { color: #f1faf7; }
 @media (max-width: 800px) {
   .paper-list article { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .citation-status { font-size: 13px; }
